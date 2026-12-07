@@ -188,7 +188,7 @@ async def scrape_reviews(url):
             pass
 
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
+        browser = await p.chromium.launch(headless=True, channel="chromium")
         page = await browser.new_page(viewport={"width": 1365, "height": 900})
 
         def on_response(response):
